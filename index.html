@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Planner</title>
+    <!-- Google Fonts: Outfit for a modern geometric look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass-panel">
+            <div class="logo">
+                <div class="icon-container"><i class="fa-solid fa-brain"></i></div>
+                <h1>StudyAI</h1>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="#" class="nav-item active" data-target="dashboard-view">
+                    <i class="fa-solid fa-table-cells-large"></i> Dashboard
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fa-regular fa-calendar-days"></i> Schedule
+                </a>
+                <a href="#" class="nav-item" data-target="subjects-view">
+                    <i class="fa-solid fa-book-open"></i> Subjects
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-chart-line"></i> Analytics
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button class="btn btn-primary generate-btn">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> AI Plan
+                </button>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Student&background=6d28d9&color=fff&rounded=true" alt="Profile" class="avatar">
+                    <div class="user-info">
+                        <span class="name">Student Profile</span>
+                        <span class="status">Pre-med track</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Top Header -->
+            <header class="header glass-panel">
+                <div class="search-bar">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Search tasks, subjects, or notes...">
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn"><i class="fa-regular fa-bell"></i><span class="badge">3</span></button>
+                    <button class="icon-btn theme-toggle" id="theme-toggle"><i class="fa-regular fa-moon"></i></button>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div id="dashboard-view" class="view-section active">
+                
+                <!-- Welcome Section -->
+                <section class="welcome-section">
+                    <div class="welcome-text">
+                        <h2>Welcome back, ready to learn? <span class="wave">👋</span></h2>
+                        <p>You have <strong>4</strong> tasks remaining today and a mock exam on Friday.</p>
+                    </div>
+                    <div class="ai-insight glass-panel">
+                        <i class="fa-solid fa-lightbulb ai-icon"></i>
+                        <div class="insight-content">
+                            <h4>AI Insight</h4>
+                            <p>You study Biology 20% faster in the mornings. I've re-adjusted your schedule to prioritize Bio at 9 AM.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Stats Grid -->
+                <section class="stats-grid">
+                    <div class="stat-card glass-panel orange-glow">
+                        <div class="stat-icon"><i class="fa-solid fa-fire"></i></div>
+                        <div class="stat-info">
+                            <h3>12 Days</h3>
+                            <p>Current Streak</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel purple-glow">
+                        <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
+                        <div class="stat-info">
+                            <h3>14 h</h3>
+                            <p>Studied this week</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel blue-glow">
+                        <div class="stat-icon"><i class="fa-solid fa-bullseye"></i></div>
+                        <div class="stat-info">
+                            <h3>85%</h3>
+                            <p>Task Completion</p>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="split-layout">
+                    <!-- Left Column: Tasks -->
+                    <div class="left-col">
+                        <section class="tasks-section glass-panel">
+                            <div class="section-header">
+                                <h3>Today's Schedule</h3>
+                                <button class="btn btn-outline btn-sm"><i class="fa-solid fa-plus"></i> Add</button>
+                            </div>
+                            
+                            <div class="task-list" id="task-list">
+                                <!-- Tasks injected via JS -->
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Right Column: Subjects & Progress -->
+                    <div class="right-col">
+                        <section class="subjects-section glass-panel">
+                            <div class="section-header">
+                                <h3>Active Subjects</h3>
+                                <button class="icon-btn"><i class="fa-solid fa-ellipsis"></i></button>
+                            </div>
+                            
+                            <div class="subject-list">
+                                <div class="subject-item">
+                                    <div class="subject-icon bio"><i class="fa-solid fa-dna"></i></div>
+                                    <div class="subject-details">
+                                        <h4>Biology 101</h4>
+                                        <div class="progress-bar-container">
+                                            <div class="progress-bar" style="width: 75%; background: var(--accent-green);"></div>
+                                        </div>
+                                    </div>
+                                    <span class="progress-text">75%</span>
+                                </div>
+                                
+                                <div class="subject-item">
+                                    <div class="subject-icon math"><i class="fa-solid fa-square-root-variable"></i></div>
+                                    <div class="subject-details">
+                                        <h4>Calculus II</h4>
+                                        <div class="progress-bar-container">
+                                            <div class="progress-bar" style="width: 40%; background: var(--accent-purple);"></div>
+                                        </div>
+                                    </div>
+                                    <span class="progress-text">40%</span>
+                                </div>
+                                
+                                <div class="subject-item">
+                                    <div class="subject-icon chem"><i class="fa-solid fa-flask"></i></div>
+                                    <div class="subject-details">
+                                        <h4>Organic Chem</h4>
+                                        <div class="progress-bar-container">
+                                            <div class="progress-bar" style="width: 90%; background: var(--accent-orange);"></div>
+                                        </div>
+                                    </div>
+                                    <span class="progress-text">90%</span>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+            </div> <!-- End Dashboard View -->
+
+            <!-- Subjects View (Initially Hidden) -->
+            <div id="subjects-view" class="view-section" style="display: none; padding: 2rem; max-width: 1200px; margin: 0 auto; width: 100%;">
+                <div class="section-header" style="margin-bottom: 2rem; border-bottom: none; padding: 0;">
+                    <h2>Manage Subjects</h2>
+                    <button class="btn btn-primary"><i class="fa-solid fa-plus"></i> New Subject</button>
+                </div>
+                
+                <div class="stats-grid" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));">
+                    <!-- Subject Card 1 -->
+                    <div class="glass-panel" style="padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <div class="subject-icon bio" style="width: 50px; height: 50px; font-size: 1.5rem;"><i class="fa-solid fa-dna"></i></div>
+                            <button class="icon-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                        </div>
+                        <div>
+                            <h3 style="margin-bottom: 0.5rem;">Biology 101</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">Prof. Smith • MWF 10:00 AM</p>
+                        </div>
+                        <div style="margin-top: 1rem; border-top: 1px solid var(--border-color); padding-top: 1rem; display: flex; justify-content: space-between;">
+                            <span style="font-size: 0.85rem; color: var(--text-secondary);">Grade Goal: <strong style="color: var(--text-primary);">A</strong></span>
+                            <span style="font-size: 0.85rem; color: var(--text-secondary);">12 Tasks Total</span>
+                        </div>
+                    </div>
+
+                    <!-- Subject Card 2 -->
+                    <div class="glass-panel" style="padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <div class="subject-icon math" style="width: 50px; height: 50px; font-size: 1.5rem;"><i class="fa-solid fa-square-root-variable"></i></div>
+                            <button class="icon-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                        </div>
+                        <div>
+                            <h3 style="margin-bottom: 0.5rem;">Calculus II</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">Prof. Johnson • TTh 2:00 PM</p>
+                        </div>
+                        <div style="margin-top: 1rem; border-top: 1px solid var(--border-color); padding-top: 1rem; display: flex; justify-content: space-between;">
+                            <span style="font-size: 0.85rem; color: var(--text-secondary);">Grade Goal: <strong style="color: var(--text-primary);">B+</strong></span>
+                            <span style="font-size: 0.85rem; color: var(--text-secondary);">8 Tasks Total</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Subject Card 3 -->
+                    <div class="glass-panel" style="padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <div class="subject-icon chem" style="width: 50px; height: 50px; font-size: 1.5rem;"><i class="fa-solid fa-flask"></i></div>
+                            <button class="icon-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                        </div>
+                        <div>
+                            <h3 style="margin-bottom: 0.5rem;">Organic Chemistry</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">Lab 204 • W 1:00 PM</p>
+                        </div>
+                        <div style="margin-top: 1rem; border-top: 1px solid var(--border-color); padding-top: 1rem; display: flex; justify-content: space-between;">
+                            <span style="font-size: 0.85rem; color: var(--text-secondary);">Grade Goal: <strong style="color: var(--text-primary);">A-</strong></span>
+                            <span style="font-size: 0.85rem; color: var(--text-secondary);">5 Tasks Total</span>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- End Subjects View -->
+
+        </main>
+
+        <!-- AI Plan Modal -->
+        <div class="modal-overlay" id="ai-modal">
+            <div class="modal-content glass-panel">
+                <div class="modal-header">
+                    <h3><i class="fa-solid fa-wand-magic-sparkles"></i> Generate AI Study Plan</h3>
+                    <button class="icon-btn close-modal" id="close-modal-icon"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="modal-body">
+                    <p class="modal-desc">Tell the AI what you need to study and when your exams are. It will create an optimized schedule for you.</p>
+                    <div class="form-group">
+                        <label>Upcoming Exams & Topics</label>
+                        <textarea id="ai-prompt" placeholder="e.g. I have a Biology exam on Chapter 4 this Friday, and I need to review Calculus limits." rows="4"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline" id="close-modal-btn">Cancel</button>
+                    <button class="btn btn-primary" id="confirm-ai-btn">Generate Schedule</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Firebase Configuration and Scripts -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, onSnapshot, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBauthHkcz6iRkYPpQb7dm9XHX8tjtar10",
+            authDomain: "study-planner-5245c.firebaseapp.com",
+            projectId: "study-planner-5245c",
+            storageBucket: "study-planner-5245c.firebasestorage.app",
+            messagingSenderId: "339676661510",
+            appId: "1:339676661510:web:c5c8bfc58afdd8f4288087",
+            measurementId: "G-G6YQ98NE2M"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Make Firestore available globally so app.js can use it
+        window.db = db;
+        window.collection = collection;
+        window.addDoc = addDoc;
+        window.getDocs = getDocs;
+        window.onSnapshot = onSnapshot;
+        window.doc = doc;
+        window.updateDoc = updateDoc;
+        window.deleteDoc = deleteDoc;
+    </script>
+    
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
